@@ -8,7 +8,7 @@ The manuscript runs used Python 3.10, PyTorch `2.1.2+cu121` and an RTX 4080 SUPE
 
 ## Restore the feature caches
 
-Download the study's CATT-ASD caches from the Hugging Face dataset with authorized access and place them under this directory as follows:
+Request the study's feature caches from the corresponding HoloPi author. With authorized access, download them from the study's Hugging Face dataset and place them under this directory as follows:
 
 | Relative path | Use |
 | --- | --- |
@@ -57,8 +57,49 @@ python3 proposed/evaluate_student_checkpoint.py --run-name ce_mse_alpha_08_seed_
 python3 proposed/evaluate_student_checkpoint.py --run-name ce_mse_alpha_08_seed_42 --dataset columbia
 ```
 
-## Baselines and frozen results
+## Reproduce the MSSG baseline
 
-- **MSSG** uses the restored AVA validation and Columbia caches with the pretrained models and graph checkpoint. Run `bash run_catt_plan.sh evaluate-mssg-ava` and `bash run_catt_plan.sh evaluate-mssg-columbia`.
-- **LR-ASD** uses a separate `LR-ASD` checkout at `1b6dcd2d8fc2895683de6508ec6294ec47d388ca`, its `weight/pretrain_AVA.model`, and the prepared AVA and Columbia face and audio clips. See `resolve_inputs` in [evaluate_lrasd_streaming.py](proposed/evaluate_lrasd_streaming.py) for the expected locations. The published run records include the baseline checkpoint hashes.
-- [Frozen CATT-ASD summary](reference-results/realtime/analysis/catt_remaining_experiments_summary.json), [baseline summaries](reference-results/realtime/baseline_runs/), and [training manifests and logs](reference-results/realtime/revision_evidence/) provide the manuscript reference results. New runs write under `realtime/`.
+For the reported 50-frame evaluation, request the **AVA validation** cache (`realtime/val_cached_chunks/`) and **Columbia** cache (`realtime/columbia_cached_chunks/`) from the corresponding HoloPi author. Restore `predata/pretrain_model/` and `exps/graph_training/graph_2000/chckpoint_best.pt` using the archive command above. These caches and weights are sufficient to rerun MSSG on both datasets.
+
+```bash
+bash run_catt_plan.sh evaluate-mssg-ava
+bash run_catt_plan.sh evaluate-mssg-columbia
+```
+
+## Reproduce the LR-ASD baseline
+
+Clone the [original LR-ASD GitHub repository](https://github.com/Junhua-Liao/LR-ASD) as a sibling of `catt-asd/`. The pinned checkout includes the pretrained `weight/pretrain_AVA.model` used in this study.
+
+```bash
+git clone https://github.com/Junhua-Liao/LR-ASD.git ../LR-ASD
+git -C ../LR-ASD checkout --detach 1b6dcd2d8fc2895683de6508ec6294ec47d388ca
+```
+
+The checkpoint SHA-256 is `85e6c77fc981595234790d1e128ebb60352d37726b2445e0ef8891e2512fe9e3`.
+
+LR-ASD runs its own audio and visual encoders. Regenerate the face crops and matching audio from the original AVA and Columbia inputs using the MSSG-derived preprocessing included in `catt-asd/`. Run these commands from that directory. The lab workflow used Windows Git Bash with FFmpeg and `gdown`. The Columbia downloader also needs `yt-dlp`.
+
+```bash
+bash data_prep.sh 0
+bash run_catt_plan.sh download-columbia
+bash columbia/data_prep_columbia.sh 0
+bash columbia/data_prep_columbia.sh 1
+```
+
+AVA stage 0 downloads and prepares the face and audio clips. The Columbia commands download the recording and labels, apply the study's label corrections, and build the clips and loader CSV. The LR-ASD evaluation consumes these paths:
+
+| Dataset | Face crops | Audio clips | Loader |
+| --- | --- | --- | --- |
+| AVA validation | `data/AVA/clips_videos/val/` | `data/AVA/clips_audios/val/` | `data/AVA/csv/val_loader.csv` |
+| Columbia | `data/Columbia/clips_videos/train/` | `data/Columbia/clips_audios/train/` | `data/Columbia/csv/train_loader.csv` |
+
+`train` is the Columbia preprocessing folder name. Columbia is held out for evaluation in this protocol. The later multiscale feature-extraction stages are unnecessary for LR-ASD.
+
+```bash
+bash run_catt_plan.sh evaluate-lrasd-ava
+bash run_catt_plan.sh evaluate-lrasd-columbia
+```
+
+## Frozen results
+
+The [CATT-ASD summary](reference-results/realtime/analysis/catt_remaining_experiments_summary.json), [baseline summaries](reference-results/realtime/baseline_runs/), and [training manifests and logs](reference-results/realtime/revision_evidence/) provide the manuscript reference results. New runs write under `realtime/`.
