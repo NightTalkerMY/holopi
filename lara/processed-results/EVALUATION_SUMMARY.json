@@ -1,0 +1,20 @@
+{
+  "tuning_queries": 1032,
+  "test_queries": 4129,
+  "selected_parameters": {
+    "lara": 0.2,
+    "score_interpolation": 0.0,
+    "rrf": 10
+  },
+  "selection_metric": "MRR@10",
+  "methods": [
+    "source_bm25",
+    "local_bm25",
+    "cross_encoder",
+    "rrf",
+    "score_interpolation",
+    "lara"
+  ],
+  "score_database": "raw-results/cross_encoder_scores.sqlite3",
+  "feature_database": "raw-results/ranking_features.sqlite3"
+}

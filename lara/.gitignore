@@ -1,0 +1,12 @@
+code/__pycache__/
+raw-results/*.sqlite3
+raw-results/*.sqlite3-shm
+raw-results/*.sqlite3-wal
+raw-results/*.sqlite3.zip
+raw-data/external/
+raw-data/retail_workload.sqlite3
+lara-venv
+processed-results/reproduced-ranking/
+release/
+.DS_Store
+*.pyc

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "folds": 5,
+  "alpha_grid": [0.05, 0.1, 0.2, 0.3, 0.5],
+  "bm25_top_k_grid": [5, 10, 20, 50],
+  "ce_top_m_grid": [20, 50, 100],
+  "minimum_positive_folds": 4,
+  "minimum_recall_delta": -0.001,
+  "require_more_wins_than_losses": true,
+  "formula": "ce_score + I(bm25_rank<=K) * I(ce_rank<=M) * alpha * std(ce_score_within_query) / bm25_rank",
+  "scope": "exploratory tuning queries only; existing test split must not be used"
+}

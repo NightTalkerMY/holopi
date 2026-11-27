@@ -1,0 +1,3 @@
+run_id,date,experiment,input_manifest,config,code_version,status,notes
+lara-query-split-001,2026-11-20,query_filter_and_partition,raw-data/MANIFEST.csv,configs/query_split.json,working-tree,complete,"Reproduced 6980-to-5161 filter; created 1032-query tuning and 4129-query test partitions"
+

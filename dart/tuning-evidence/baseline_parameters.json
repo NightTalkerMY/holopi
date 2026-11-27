@@ -1,0 +1,36 @@
+{
+  "development_only": true,
+  "sessions": ["PDEV01", "PDEV02", "PDEV03"],
+  "temporal_iou_threshold": 0.5,
+  "adapted_time_series_difference": {
+    "source_doi": "10.3390/app122010425",
+    "selected": {
+      "window_length": 8,
+      "start_threshold": 0.002,
+      "end_threshold": 0.0016,
+      "required_end_windows": 2
+    },
+    "development_performance": {
+      "tp": 14,
+      "fp": 11,
+      "fn": 0,
+      "f1": 0.717948717948718,
+      "mean_session_iou": 0.8065645177257363
+    }
+  },
+  "adapted_simao_motion": {
+    "source_doi": "10.1109/TII.2016.2613683",
+    "selected": {
+      "motion_threshold": 0.0015,
+      "required_dynamic_frames": 3,
+      "maximum_static_gap_frames": 4
+    },
+    "development_performance": {
+      "tp": 12,
+      "fp": 7,
+      "fn": 2,
+      "f1": 0.7272727272727273,
+      "mean_session_iou": 0.8590563628209823
+    }
+  }
+}

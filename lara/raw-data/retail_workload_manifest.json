@@ -1,0 +1,15 @@
+{
+  "dataset": "bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset",
+  "dataset_revision": "12dd624ddcd3057382b2faad661bcda1fa869491",
+  "dataset_sha256": "13a988266fed4e2b2c1ff947a89ef220ce09b5b13ac83c4a1496c0d7b81e8127",
+  "license": "CDLA-Sharing-1.0",
+  "seed": 42,
+  "source_valid_rows": 44884,
+  "queries": 100,
+  "passages": 169,
+  "pairs": 16900,
+  "candidate_policy": "all selected passages for every selected query",
+  "workload_content_sha256": "96b54f202a82a461aa73bd3c20abdafe8f7815d59be024d13e82a28f6223514e",
+  "workload_sqlite_sha256": "b47ea823711ad489b89b1fa450611278d36d2b21a40c83ff60b422a98a93edd5",
+  "workload_file": "retail_workload.sqlite3"
+}

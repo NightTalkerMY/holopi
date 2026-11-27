@@ -1,0 +1,9 @@
+{
+  "scope": "exploratory tuning queries only; existing test split must not be used",
+  "tuning_queries": 1032,
+  "folds": 5,
+  "configurations": 60,
+  "passing_configurations": 0,
+  "selected_configuration": null,
+  "test_queries_accessed": 0
+}

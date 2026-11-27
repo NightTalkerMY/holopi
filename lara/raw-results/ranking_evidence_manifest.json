@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_score_metadata": {
+    "batch_size_last_used": 128,
+    "candidate_file_sha256": "11074c610104831a472788b43f0babad4dcf6c3b512ffa35c5398182534531a4",
+    "complete": true,
+    "completed_unix_time": 1795138107.0602307,
+    "device_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "elapsed_seconds": 2781.9370000000054,
+    "input_byte_offset": 2609106237,
+    "input_line": 6668967,
+    "maximum_sequence_length": 512,
+    "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "qrels_file_sha256": "a1befe0a99974b166b9e09408ccccae471fda5df4953fd6dd86ce4caac691752",
+    "seed": 42,
+    "sentence_transformers_version": "5.2.2",
+    "torch_version": "2.4.1+cu121",
+    "transformers_version": "5.0.0"
+  },
+  "source_feature_metadata": {
+    "complete": true,
+    "elapsed_seconds": 216.23499999998603
+  },
+  "queries": 5161,
+  "feature_rows": 5161000,
+  "passage_text_included": false,
+  "environment": {
+    "python": "3.10.11",
+    "operating_system": "Windows-10-10.0.26200-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "torch": "2.4.1+cu121",
+      "sentence-transformers": "5.2.2",
+      "transformers": "5.0.0",
+      "rank-bm25": "0.2.2"
+    },
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "export_seconds": 105.10899999999674,
+  "repository_commit": "81cf530d4ee266e830e3097759bf9e6ad134cc42",
+  "artifact_file": "lara-ranking-evidence.sqlite3",
+  "artifact_bytes": 283832320,
+  "artifact_sha256": "9baf5e043f732e0edc9985edbce4acfac31867157d0c9e5927fc7307a1a882c7",
+  "archive_file": "lara-ranking-evidence.sqlite3.zip",
+  "archive_bytes": 154349881,
+  "archive_sha256": "b8d7a47472005574b3732db85bfc5f272a2d4c64699187cdd08cb00e10e2f13a"
+}

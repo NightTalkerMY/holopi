@@ -1,0 +1,7 @@
+participant-videos/*.mp4
+participant-videos/*.mov
+legacy-development
+release/
+.DS_Store
+__pycache__/
+*.pyc

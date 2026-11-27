@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "test_queries": 100,
+  "repeats": 5,
+  "batch_size": 32,
+  "maximum_sequence_length": 512,
+  "warmup_batches": 5,
+  "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "device": "cuda",
+  "method_order": "alternating",
+  "standard_order": "passage_id_order",
+  "sorted_order": "token_length_then_passage_id"
+}

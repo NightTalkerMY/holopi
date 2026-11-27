@@ -1,0 +1,41 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+
+# DART participant inputs and individual replay outputs
+/dart/participant-videos/
+/dart/legacy-development/
+/dart/raw-data/
+/dart/annotations/
+/dart/results/intermediate/
+/dart/results/final/participant_*.csv
+
+# LARA downloaded inputs and generated databases
+/lara/raw-data/external/
+/lara/raw-data/retail_workload.sqlite3
+/lara/raw-results/*.sqlite3*
+
+# CATT-ASD downloaded inputs, extracted features, caches and checkpoints
+/catt-asd/data/
+/catt-asd/predata/
+/catt-asd/graphs/
+/catt-asd/log/
+/catt-asd/exps/
+/catt-asd/columbia/colDataPath/
+/catt-asd/model/faceDetector/s3fd/sfd_face.pth
+/catt-asd/realtime/cached_chunks/
+/catt-asd/realtime/val_cached_chunks/
+/catt-asd/realtime/columbia_cached_chunks/
+/catt-asd/realtime/experiments/
+/catt-asd/realtime/analysis/
+/catt-asd/realtime/baseline_runs/
+/catt-asd/realtime/catt_results/
+/catt-asd/realtime/revision_evidence/

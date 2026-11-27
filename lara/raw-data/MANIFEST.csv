@@ -1,0 +1,8 @@
+dataset,file_or_location,split,sha256,notes
+MS MARCO,external/top1000.dev,development,11074c610104831a472788b43f0babad4dcf6c3b512ffa35c5398182534531a4,External public candidate file; 6668967 rows and 6980 query IDs
+MS MARCO,external/qrels.dev.tsv,development,a1befe0a99974b166b9e09408ccccae471fda5df4953fd6dd86ce4caac691752,External public relevance judgements
+MS MARCO,query_eligibility_audit.csv,derived,2768902738a9f895ebd451f10beaf2f73830850e9a0ba27f4acc48a358b344c3,Per-query candidate and relevant-candidate counts with exclusion reason
+MS MARCO,valid_queries.csv,derived,ada93f22772db5582a4097fe1bf00085db99909bd7c2aec274f8d83ea75ad10a,5161 eligible query IDs
+MS MARCO,query_split.csv,tuning_and_test,7687bfbd5353940f3efc84225e1fcc283560c2dc84f5ef7834f3aa0f4d91405d,Deterministic seed-42 split with 1032 tuning and 4129 test queries
+MS MARCO,query_filter_summary.json,derived,b2db1063c5f17f4ad1d60d5e5aa468cca87bc0969906ce9a6e3d3d0df1e8e9a1,Source hashes filter rule and split counts
+

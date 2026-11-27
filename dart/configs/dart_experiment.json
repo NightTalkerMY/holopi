@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "gestures": [
+    {
+      "label": "SwipeU",
+      "display_name": "Swipe Up",
+      "trigger_family": "wrist"
+    },
+    {
+      "label": "SwipeD",
+      "display_name": "Swipe Down",
+      "trigger_family": "wrist"
+    },
+    {
+      "label": "swipeL",
+      "display_name": "Swipe Left",
+      "trigger_family": "wrist"
+    },
+    {
+      "label": "swipeR",
+      "display_name": "Swipe Right",
+      "trigger_family": "wrist"
+    },
+    {
+      "label": "Grab",
+      "display_name": "Grab",
+      "trigger_family": "scale"
+    },
+    {
+      "label": "Expand",
+      "display_name": "Expand",
+      "trigger_family": "scale"
+    }
+  ],
+  "conditions": [
+    "natural_white",
+    "natural_furnished",
+    "fast_white",
+    "slow_white"
+  ],
+  "synthetic_variants": [
+    {
+      "name": "gamma15",
+      "source_video": "v1",
+      "operation": "gamma",
+      "value": 1.5
+    },
+    {
+      "name": "gamma20",
+      "source_video": "v1",
+      "operation": "gamma",
+      "value": 2.0
+    },
+    {
+      "name": "scale75",
+      "source_video": "v1",
+      "operation": "scale",
+      "value": 0.75
+    },
+    {
+      "name": "scale50",
+      "source_video": "v1",
+      "operation": "scale",
+      "value": 0.5
+    },
+    {
+      "name": "shift_left15",
+      "source_video": "v1",
+      "operation": "shift_x",
+      "value": -0.15
+    },
+    {
+      "name": "shift_right15",
+      "source_video": "v1",
+      "operation": "shift_x",
+      "value": 0.15
+    }
+  ],
+  "camera": {
+    "device": 0,
+    "width": 960,
+    "height": 540,
+    "requested_fps": 30,
+    "codec": "mp4v"
+  },
+  "mediapipe": {
+    "model_asset_path": "models/hand_landmarker.task",
+    "max_hands": 1,
+    "min_detection_confidence": 0.85,
+    "min_tracking_confidence": 0.5
+  },
+  "dart_legacy": {
+    "minimum_segment_frames": 10,
+    "wrist_radius": 0.06,
+    "scale_threshold": 0.008,
+    "wrist_stability_threshold": 0.0075,
+    "scale_stability_threshold": 0.001,
+    "required_stable_frames": 2,
+    "warmup_frames": 7,
+    "prebuffer_frames": 6,
+    "central_zone_fraction": 0.5,
+    "central_anchor_momentum": 0.9,
+    "edge_anchor_momentum": 0.98,
+    "tuning_status": "selected_on_development_sessions_PDEV01_to_PDEV04"
+  },
+  "adapted_time_series_difference": {
+    "source_doi": "10.3390/app122010425",
+    "window_length": 8,
+    "start_threshold": 0.002,
+    "end_threshold": 0.0016,
+    "required_end_windows": 2,
+    "tuning_status": "selected_on_development_sessions"
+  },
+  "adapted_simao_motion": {
+    "source_doi": "10.1109/TII.2016.2613683",
+    "motion_threshold": 0.0015,
+    "required_dynamic_frames": 3,
+    "maximum_static_gap_frames": 4,
+    "tuning_status": "selected_on_development_sessions"
+  },
+  "adapted_machete": {
+    "source_doi": "10.1145/3428068",
+    "template_path": "legacy-development/results-intermediate/models/machete_templates.npz",
+    "start_angle_degrees": 65.0,
+    "dp_diagonal_fraction": 0.01,
+    "minimum_duration_ratio": 0.5,
+    "threshold_divisor": 2.0,
+    "latency_frames": 0,
+    "rejection_resample_count": 16,
+    "rejection_dtw_radius": 2,
+    "rejection_thresholds": {
+      "SwipeU": 0.6259115541080521,
+      "SwipeD": -1.0,
+      "swipeL": 4.836997996750157,
+      "Grab": 0.5708303857891333,
+      "Expand": 2.0943280906157353,
+      "swipeR": -1.0
+    },
+    "tuning_status": "archived_not_used_in_final_experiment"
+  },
+  "evaluation": {
+    "temporal_iou_threshold": 0.5,
+    "repeat_requires_positive_overlap": true,
+    "successful_dart_status": "FINISHED",
+    "successful_dart_statuses": [
+      "FINISHED",
+      "FINISHED_HAND_LOSS"
+    ],
+    "successful_baseline_status": "ACTIVATED"
+  }
+}

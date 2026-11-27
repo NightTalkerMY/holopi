@@ -1,0 +1,4 @@
+numpy==2.5.5
+opencv-contrib-python==5.0.0.93
+mediapipe==0.10.35
+certifi==2026.10.23

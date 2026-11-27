@@ -1,0 +1,37 @@
+{
+  "development_only": true,
+  "sessions": ["PDEV01", "PDEV02", "PDEV03", "PDEV04"],
+  "temporal_iou_threshold": 0.5,
+  "selection_priority": ["f1", "mean_session_iou", "fewer_false_activations", "tp"],
+  "original": {
+    "minimum_segment_frames": 8,
+    "wrist_radius": 0.08,
+    "scale_threshold": 0.01,
+    "wrist_stability_threshold": 0.01,
+    "scale_stability_threshold": 0.001,
+    "required_stable_frames": 1,
+    "warmup_frames": 7,
+    "prebuffer_frames": 6,
+    "central_zone_fraction": 0.5,
+    "central_anchor_momentum": 0.9,
+    "edge_anchor_momentum": 0.98
+  },
+  "selected": {
+    "minimum_segment_frames": 10,
+    "wrist_radius": 0.06,
+    "scale_threshold": 0.008,
+    "wrist_stability_threshold": 0.0075,
+    "scale_stability_threshold": 0.001,
+    "required_stable_frames": 2,
+    "prebuffer_frames": 6
+  },
+  "performance": {
+    "tp": 20,
+    "fp": 1,
+    "fn": 0,
+    "f1": 0.975609756097561,
+    "mean_session_iou": 0.8592242442726551
+  },
+  "boundary_trial_count": 256,
+  "activation_trial_count": 27
+}

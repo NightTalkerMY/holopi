@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset": "bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset",
+  "dataset_revision": "12dd624ddcd3057382b2faad661bcda1fa869491",
+  "dataset_file": "bitext-retail-ecommerce-llm-chatbot-training-dataset.csv",
+  "dataset_sha256": "13a988266fed4e2b2c1ff947a89ef220ce09b5b13ac83c4a1496c0d7b81e8127",
+  "dataset_url": "https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset/resolve/12dd624ddcd3057382b2faad661bcda1fa869491/bitext-retail-ecommerce-llm-chatbot-training-dataset.csv?download=true",
+  "license": "CDLA-Sharing-1.0",
+  "seed": 42,
+  "queries": 100,
+  "passages": 169,
+  "candidate_policy": "all selected passages for every selected query",
+  "query_field": "instruction",
+  "passage_field": "response"
+}

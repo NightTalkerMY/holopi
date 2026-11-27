@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+opencv-contrib-python>=4.9,<6
+mediapipe>=0.10,<1
+certifi>=2024.2.2
+

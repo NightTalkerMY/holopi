@@ -1,0 +1,13 @@
+metric,test,comparison,n,statistic,p_value,p_holm,rank_biserial_dart_minus_comparator,median_difference_dart_minus_comparator,direction
+detection_recall_percent,Friedman,all_four_methods,10,29.478260869565222,1.776703981966165e-06,,,,higher
+detection_recall_percent,exact_Wilcoxon_signed_rank,dart_vs_fixed_anchor,2,0,0.5,0.5,-1.0,-2.0833333333333393,higher
+detection_recall_percent,exact_Wilcoxon_signed_rank,dart_vs_adapted_time_series_difference,10,0,0.001953125,0.005859375,1.0,20.833333333333336,higher
+detection_recall_percent,exact_Wilcoxon_signed_rank,dart_vs_adapted_simao_motion,10,0,0.001953125,0.005859375,1.0,55.208333333333336,higher
+activation_reliability_percent,Friedman,all_four_methods,10,25.624999999999996,1.1426828978806968e-05,,,,higher
+activation_reliability_percent,exact_Wilcoxon_signed_rank,dart_vs_fixed_anchor,6,5.0,0.3125,0.3125,0.5238095238095238,1.0763888888888928,higher
+activation_reliability_percent,exact_Wilcoxon_signed_rank,dart_vs_adapted_time_series_difference,10,0,0.001953125,0.005859375,1.0,39.4401085026085,higher
+activation_reliability_percent,exact_Wilcoxon_signed_rank,dart_vs_adapted_simao_motion,10,0,0.001953125,0.005859375,1.0,37.955447330447335,higher
+mean_temporal_iou,Friedman,all_four_methods,10,24.3939393939394,2.0669182501561686e-05,,,,higher
+mean_temporal_iou,exact_Wilcoxon_signed_rank,dart_vs_fixed_anchor,9,0,0.00390625,0.005859375,1.0,0.008083000640476068,higher
+mean_temporal_iou,exact_Wilcoxon_signed_rank,dart_vs_adapted_time_series_difference,10,0,0.001953125,0.005859375,1.0,0.05580177685347204,higher
+mean_temporal_iou,exact_Wilcoxon_signed_rank,dart_vs_adapted_simao_motion,10,0,0.001953125,0.005859375,1.0,0.14276454523704452,higher

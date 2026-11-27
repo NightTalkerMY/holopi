@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "tuning_fraction": 0.2,
+  "eligibility": {
+    "required_candidate_count": 1000,
+    "required_relevant_candidates": 1
+  },
+  "notes": "The pretrained cross-encoder is not locally trained. The tuning split selects rank-fusion parameters; the test split is reserved for final reporting."
+}
